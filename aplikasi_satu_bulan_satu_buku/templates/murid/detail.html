@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Detail Resensi{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Detail Resensi</h1><p class="muted">Resensi yang telah kamu kumpulkan.</p></div><a class="btn" href="{{ url_for('murid_riwayat') }}">&larr; Kembali</a></div>
+{% include "_detail_resensi.html" %}
+{% endblock %}

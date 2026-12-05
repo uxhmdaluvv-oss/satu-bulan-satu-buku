@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Satu Bulan Satu Buku{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+{% block body %}
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><span class="logo">&#128214;</span><div><b>Satu Bulan</b><small>Satu Buku</small></div></div>
+    <div class="menu-label">MENU UTAMA</div>
+    <nav>
+    {% if session.role == 'admin' %}
+      {% set items = [('admin_dasbor','Dasbor','&#9638;'),('admin_siswa','Data Siswa','&#9786;'),('admin_buku','Data Buku','&#128214;'),('admin_resensi','Resensi','&#128221;'),('admin_periode','Periode','&#128197;'),('admin_laporan','Laporan','&#128200;')] %}
+    {% else %}
+      {% set items = [('murid_dasbor','Dasbor','&#9638;'),('murid_kegiatan','Kegiatan Saya','&#128197;'),('murid_tulis','Tulis Resensi','&#9998;'),('murid_riwayat','Riwayat Resensi','&#128221;'),('murid_profil','Profil','&#9786;')] %}
+    {% endif %}
+    {% for ep, label, ico in items %}
+      <a class="{{ 'active' if (request.endpoint or '').startswith(ep) or (ep=='murid_riwayat' and request.endpoint=='murid_detail') }}" href="{{ url_for(ep) }}"><i>{{ ico|safe }}</i> {{ label }}</a>
+    {% endfor %}
+    </nav>
+    <div class="side-bottom">
+      <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="logout">&#10162; Keluar</button></form>
+      {% if session.role == 'admin' %}<a class="help" href="{{ url_for('admin_bantuan') }}"><small>BUTUH BANTUAN?</small><b>Pusat Bantuan</b><small>Panduan penggunaan sistem</small></a>{% endif %}
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      {% if session.role == 'admin' %}<span class="periode-pill">&#128197; {{ periode_nav }}</span>{% endif %}
+      {% if user %}<div class="who"><span class="avatar sm">{{ user.nama|inisial }}</span><div><b>{{ user.nama }}</b><small>{{ user.sub or '' }}</small></div></div>{% endif %}
+    </header>
+    <main class="content">
+      {% with msgs = get_flashed_messages(with_categories=true) %}
+        {% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% endblock %}
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

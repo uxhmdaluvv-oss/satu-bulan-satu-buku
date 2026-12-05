@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge %}
+{% block title %}Kegiatan Saya{% endblock %}
+{% block content %}
+<h1>Kegiatan Saya</h1><p class="muted">Pantau kegiatan membaca dan status pengumpulanmu.</p>
+{% if p %}
+<div class="card">
+  <div class="card-head"><div><small class="eyebrow">PERIODE AKTIF</small><h2>{{ p.nama_periode }}</h2></div>{{ badge(r.status) }}</div>
+  <div class="three"><div><small>BUKU</small><b>{{ p.judul }}</b><br><small class="muted">{{ p.penulis }}</small></div>
+  <div><small>BATAS PENGUMPULAN</small><b>{{ p.tanggal_selesai|tgl_panjang }}</b><br><small class="muted">Periode masih berlangsung</small></div>
+  <div><small>TANGGAL PENGUMPULAN</small><b>{{ r.tanggal_kumpul|tgl_panjang if r.tanggal_kumpul else 'Belum dikumpulkan' }}</b></div></div>
+  <div class="form-actions">{% if r.status == 'Sudah' %}<a class="btn primary" href="{{ url_for('murid_detail', rid=r.id_resensi) }}">Lihat Resensi</a>{% else %}<a class="btn primary" href="{{ url_for('murid_tulis') }}">&#9998; Tulis Resensi Sekarang</a>{% endif %}</div>
+</div>
+{% else %}<div class="card empty">Belum ada periode kegiatan yang aktif.</div>{% endif %}
+{% endblock %}

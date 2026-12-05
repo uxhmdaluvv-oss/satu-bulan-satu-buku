@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "_macros.html" import pager %}
+{% block title %}Data Buku{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Data Buku</h1><p class="muted">Kelola koleksi buku yang dibaca oleh siswa.</p></div>
+<a class="btn primary" href="{{ url_for('admin_buku_tambah') }}">+ Tambah Buku</a></div>
+<div class="card">
+  <form class="filters" method="get"><input name="q" placeholder="Cari judul buku / penulis..." value="{{ cari }}"><button class="btn">Cari</button></form>
+  <table><thead><tr><th>No</th><th>Judul Buku</th><th>Penulis</th><th>Kategori</th><th>Status</th><th>Aksi</th></tr></thead><tbody>
+  {% for b in pg.rows %}<tr><td>{{ pg.first + loop.index0 }}</td><td><b>{{ b.judul }}</b></td><td>{{ b.penulis }}</td>
+    <td><span class="badge muted">{{ b.nama_kategori }}</span></td>
+    <td><span class="badge {{ 'ok' if b.status_aktif else 'muted' }}">{{ 'Aktif' if b.status_aktif else 'Nonaktif' }}</span></td>
+    <td class="actions"><a class="icon" title="Edit" href="{{ url_for('admin_buku_edit', bid=b.id_buku) }}">&#9998;</a>
+    <form method="post" action="{{ url_for('admin_buku_hapus', bid=b.id_buku) }}" data-confirm="Hapus buku {{ b.judul }}?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="icon danger" title="Hapus">&#128465;</button></form></td></tr>
+  {% else %}<tr><td colspan="6" class="empty">Data buku tidak ditemukan.</td></tr>{% endfor %}
+  </tbody></table>
+  {{ pager(pg, 'admin_buku') }}
+</div>
+{% endblock %}

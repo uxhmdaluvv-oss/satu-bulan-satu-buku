@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Profil Saya{% endblock %}
+{% block content %}
+<h1>Profil Saya</h1><p class="muted">Kelola informasi dasar akunmu.</p>
+<div class="two-col">
+  <div class="card center side-card"><span class="avatar lg">{{ m.nama_siswa|inisial }}</span><h3>{{ m.nama_siswa }}</h3><small class="muted">{{ m.nama_kelas }}</small><br><span class="badge ok">Aktif</span></div>
+  <form method="post" class="card form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <h3>Informasi Pribadi</h3><p class="muted">Pastikan data yang tercantum sudah benar.</p>
+    <div class="row2"><label>Nama Lengkap<input name="nama_siswa" value="{{ m.nama_siswa }}" required></label><label>NIS<input value="{{ m.nis }}" disabled></label></div>
+    <div class="row2"><label>Kelas<input value="{{ m.nama_kelas }}" disabled></label><label>Nama Pengguna<input name="username" value="{{ m.username }}" required></label></div>
+    <label>Email<input type="email" name="email" value="{{ m.email or '' }}" placeholder="nama@sekolah.id"></label>
+    <label>Kata Sandi Baru <small class="muted">(kosongkan bila tidak diubah)</small><input type="password" name="password" minlength="6"></label>
+    <div class="form-actions"><button class="btn primary">Simpan Perubahan</button></div>
+  </form>
+</div>
+{% endblock %}

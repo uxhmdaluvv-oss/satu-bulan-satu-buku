@@ -1,0 +1,17 @@
+{% from "_macros.html" import badge, stars %}
+<div class="two-col">
+  <div class="card center side-card">
+    <span class="avatar lg">{{ r.nama_siswa|inisial }}</span><h3>{{ r.nama_siswa }}</h3><small class="muted">{{ r.nama_kelas }}</small><hr>
+    <div class="kv"><small>BUKU</small><b>{{ r.judul }}</b></div>
+    <div class="kv"><small>PENULIS</small><b>{{ r.penulis }}</b></div>
+    <div class="kv"><small>PERIODE</small><b>{{ r.nama_periode }}</b></div>
+    <div class="kv"><small>TANGGAL KUMPUL</small><b>{{ r.tanggal_kumpul|tgl_panjang if r.tanggal_kumpul else 'Belum dikumpulkan' }}</b></div>
+  </div>
+  <div class="card">
+    <div class="card-head"><div><h3>Isi Resensi</h3><p class="muted">Resensi buku oleh {{ r.nama_siswa }}</p></div>{{ badge(r.status) }}</div>
+    {% if r.status == 'Sudah' %}
+      <h2>{{ r.judul_resensi }}</h2>{{ stars(r.rating) }} <small class="muted">{{ LABEL_RATING.get(r.rating, '') }}</small>
+      <p class="isi">{{ r.isi_resensi }}</p>
+    {% else %}<p class="empty">Resensi belum dikirim ({{ r.status }}).</p>{% endif %}
+  </div>
+</div>

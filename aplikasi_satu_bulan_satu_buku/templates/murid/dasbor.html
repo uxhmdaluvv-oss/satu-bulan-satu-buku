@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge %}
+{% block title %}Dasbor{% endblock %}
+{% block content %}
+<h1>Halo, {{ m.nama_siswa.split()[0] }}! &#128075;</h1><p class="muted">Yuk, selesaikan kegiatan membaca bulan ini.</p>
+{% if p %}
+<div class="hero">
+  <div class="hero-top"><div><small>&#128197; KEGIATAN AKTIF</small><p>{{ p.nama_periode }}</p><h2>Satu Bulan Satu Buku</h2></div>{{ badge(r.status) }}</div>
+  <div class="bookcard"><div class="cover">LAUT<br>BERCERITA</div><div><small>BUKU BULAN INI</small><h3>{{ p.judul }}</h3><p>{{ p.penulis }}</p><p>&#128197; Batas pengumpulan {{ p.tanggal_selesai|tgl_panjang }}</p></div></div>
+  {% if r.status != 'Sudah' %}<a class="btn light right" href="{{ url_for('murid_tulis') }}">&#9998; Tulis Resensi</a>{% else %}<a class="btn light right" href="{{ url_for('murid_detail', rid=r.id_resensi) }}">Lihat Resensi</a>{% endif %}
+</div>
+<div class="three">
+  <div class="card"><b class="big">{{ 1 if r.status=='Sudah' else 0 }} dari 1</b><br><small class="muted">Resensi periode ini</small></div>
+  <div class="card"><b class="big">{{ dibaca }} Buku</b><br><small class="muted">Telah kamu baca</small></div>
+  <div class="card quote"><small>SEMANGAT MEMBACA</small><p>"Buku adalah jendela dunia. Buka satu halaman hari ini."</p></div>
+</div>
+{% else %}<div class="card empty">Belum ada periode kegiatan yang aktif. Tunggu informasi dari pembina literasi.</div>{% endif %}
+{% endblock %}

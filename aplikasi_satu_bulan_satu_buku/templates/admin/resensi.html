@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge, pager %}
+{% block title %}Data Resensi{% endblock %}
+{% block content %}
+<h1>Data Resensi</h1><p class="muted">Pantau dan kelola resensi yang dikumpulkan siswa.</p>
+<div class="card">
+  <form class="filters" method="get">
+    <input name="q" placeholder="Cari nama siswa / judul buku..." value="{{ cari }}">
+    <select name="jurusan" data-auto><option value="">Semua Kelas</option>{% for j in ['IPA','IPS'] %}<option {{ 'selected' if jurusan==j }}>{{ j }}</option>{% endfor %}</select>
+    <select name="periode" data-auto><option value="">Semua Periode</option>{% for p in periodes %}<option value="{{ p.id_periode }}" {{ 'selected' if periode==p.id_periode|string }}>{{ p.nama_periode }}</option>{% endfor %}</select>
+    <select name="status" data-auto><option value="">Semua Status</option>{% for s in ['Sudah','Belum','Draf'] %}<option {{ 'selected' if status==s }}>{{ s }}</option>{% endfor %}</select>
+    <button class="btn">Cari</button>
+  </form>
+  <table><thead><tr><th>No</th><th>Nama Siswa</th><th>Kelas</th><th>Judul Buku</th><th>Periode</th><th>Tanggal Kumpul</th><th>Status</th><th>Aksi</th></tr></thead><tbody>
+  {% for r in pg.rows %}<tr><td>{{ pg.first + loop.index0 }}</td><td><b>{{ r.nama_siswa }}</b></td><td>{{ r.nama_kelas }}</td><td>{{ r.judul }}</td><td>{{ r.nama_periode }}</td>
+   <td>{{ r.tanggal_kumpul|tgl if r.tanggal_kumpul else '-' }}</td><td>{{ badge(r.status) }}</td>
+   <td><a class="btn sm" href="{{ url_for('admin_resensi_detail', rid=r.id_resensi) }}">&#128065; Lihat Detail</a></td></tr>
+  {% else %}<tr><td colspan="8" class="empty">Data resensi tidak ditemukan.</td></tr>{% endfor %}
+  </tbody></table>
+  {{ pager(pg, 'admin_resensi') }}
+</div>
+{% endblock %}

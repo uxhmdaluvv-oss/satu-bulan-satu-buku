@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge %}
+{% block title %}Riwayat Resensi{% endblock %}
+{% block content %}
+<h1>Riwayat Resensi</h1><p class="muted">Lihat kembali resensi buku yang pernah kamu kumpulkan.</p>
+<div class="card"><table><thead><tr><th>Periode</th><th>Judul Buku</th><th>Tanggal Kumpul</th><th>Status</th><th>Aksi</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><b>{{ r.nama_periode }}</b></td><td>{{ r.judul }}</td><td>{{ r.tanggal_kumpul|tgl }}</td><td>{{ badge(r.status) }}</td><td><a class="btn sm" href="{{ url_for('murid_detail', rid=r.id_resensi) }}">&#128065; Lihat</a></td></tr>
+{% else %}<tr><td colspan="5" class="empty">Belum ada resensi yang dikumpulkan.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

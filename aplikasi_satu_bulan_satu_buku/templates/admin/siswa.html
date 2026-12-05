@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_macros.html" import pager %}
+{% block title %}Data Siswa{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Data Siswa</h1><p class="muted">Kelola seluruh data siswa yang mengikuti kegiatan literasi.</p></div>
+<a class="btn primary" href="{{ url_for('admin_siswa_tambah') }}">+ Tambah Siswa</a></div>
+<div class="card">
+  <form class="filters" method="get">
+    <input name="q" placeholder="Cari nama siswa..." value="{{ cari }}">
+    <select name="jurusan" data-auto><option value="">Semua Kelas</option>{% for j in ['IPA','IPS'] %}<option {{ 'selected' if jurusan==j }}>{{ j }}</option>{% endfor %}</select>
+    <select name="tingkat" data-auto><option value="">Semua Tingkat</option>{% for t in ['X','XI','XII'] %}<option {{ 'selected' if tingkat==t }}>{{ t }}</option>{% endfor %}</select>
+    <button class="btn">Cari</button>
+  </form>
+  <table><thead><tr><th>No</th><th>Nama Siswa</th><th>NIS</th><th>Kelas</th><th>Tingkat</th><th>Status</th><th>Aksi</th></tr></thead><tbody>
+  {% for s in pg.rows %}<tr>
+    <td>{{ pg.first + loop.index0 }}</td><td><b>{{ s.nama_siswa }}</b></td><td>{{ s.nis }}</td><td>{{ s.nama_kelas }}</td><td>{{ s.tingkat }}</td>
+    <td><span class="badge {{ 'ok' if s.status_aktif else 'muted' }}">{{ 'Aktif' if s.status_aktif else 'Nonaktif' }}</span></td>
+    <td class="actions"><a class="icon" title="Edit" href="{{ url_for('admin_siswa_edit', sid=s.id_siswa) }}">&#9998;</a>
+      <form method="post" action="{{ url_for('admin_siswa_hapus', sid=s.id_siswa) }}" data-confirm="Hapus/nonaktifkan {{ s.nama_siswa }}?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="icon danger" title="Hapus">&#128465;</button></form></td>
+  </tr>{% else %}<tr><td colspan="7" class="empty">Data siswa tidak ditemukan.</td></tr>{% endfor %}
+  </tbody></table>
+  {{ pager(pg, 'admin_siswa') }}
+</div>
+{% endblock %}

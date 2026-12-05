@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ judul }}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{{ judul }}</h1><p class="muted">Lengkapi informasi pada formulir berikut.</p></div><a class="btn" href="{{ url_for('admin_buku') }}">&larr; Kembali</a></div>
+<form method="post" class="card form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Judul Buku<input name="judul" maxlength="150" placeholder="Masukkan judul buku" value="{{ b.judul or '' }}" required></label>
+  <label>Penulis<input name="penulis" maxlength="100" placeholder="Masukkan nama penulis" value="{{ b.penulis or '' }}" required></label>
+  <label>Kategori<select name="id_kategori" required><option value="">Pilih kategori</option>{% for k in kategori %}<option value="{{ k.id_kategori }}" {{ 'selected' if b.id_kategori|string == k.id_kategori|string }}>{{ k.nama_kategori }}</option>{% endfor %}</select></label>
+  <label>Deskripsi<textarea name="deskripsi" rows="4" placeholder="Keterangan singkat buku (opsional)">{{ b.deskripsi or '' }}</textarea></label>
+  <label>Status<select name="status_aktif"><option value="1" {{ 'selected' if b.status_aktif|string in ('1','True','') or not b.status_aktif }}>Aktif</option><option value="0" {{ 'selected' if b.status_aktif|string in ('0','False') }}>Nonaktif</option></select></label>
+  <div class="form-actions"><a class="btn" href="{{ url_for('admin_buku') }}">Batal</a><button class="btn primary">Simpan</button></div>
+</form>
+{% endblock %}

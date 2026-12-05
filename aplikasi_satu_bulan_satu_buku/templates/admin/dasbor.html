@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge %}
+{% block title %}Dasbor{% endblock %}
+{% block content %}
+<h1>Dasbor</h1><p class="muted">Selamat datang di sistem pengelolaan kegiatan Satu Bulan Satu Buku.</p>
+<div class="stats">
+  <div class="stat blue"><span>Total Siswa</span><b>{{ total_siswa }}</b></div>
+  <div class="stat green"><span>Sudah Resensi</span><b>{{ st.sudah if st else 0 }}</b></div>
+  <div class="stat red"><span>Belum Resensi</span><b>{{ st.belum if st else 0 }}</b></div>
+  <div class="stat yellow"><span>Total Buku</span><b>{{ total_buku }}</b></div>
+</div>
+<div class="card">
+  <div class="card-head"><div><h3>Rekap Resensi Bulan Ini</h3><p class="muted">Pantau pengumpulan resensi siswa periode {{ p.nama_periode if p else '-' }}</p></div>
+  <a class="link" href="{{ url_for('admin_resensi') }}">Lihat Semua &rarr;</a></div>
+  <table><thead><tr><th>No</th><th>Nama Siswa</th><th>Kelas</th><th>Judul Buku</th><th>Tanggal Kumpul</th><th>Status</th></tr></thead><tbody>
+  {% for r in rekap %}<tr><td>{{ loop.index }}</td><td><b>{{ r.nama_siswa }}</b></td><td>{{ r.nama_kelas }}</td><td>{{ r.judul }}</td><td>{{ r.tanggal_kumpul|tgl if r.tanggal_kumpul else '-' }}</td><td>{{ badge(r.status) }}</td></tr>
+  {% else %}<tr><td colspan="6" class="empty">{{ 'Belum ada data resensi.' if p else 'Belum ada periode aktif. Buat periode di menu Periode.' }}</td></tr>{% endfor %}
+  </tbody></table>
+</div>
+{% endblock %}

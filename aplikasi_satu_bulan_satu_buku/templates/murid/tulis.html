@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Tulis Resensi{% endblock %}
+{% block content %}
+<h1>Tulis Resensi</h1><p class="muted">Bagikan pengalaman dan pendapatmu setelah membaca buku.</p>
+<div class="two-col">
+  <div class="card center side-card"><div class="cover big">LAUT<br>BERCERITA</div><small class="eyebrow">BUKU PILIHAN</small><h3>{{ p.judul }}</h3><small class="muted">{{ p.penulis }}</small>
+    <div class="kv"><small>Batas pengumpulan</small><b>{{ p.tanggal_selesai|tgl_panjang }}</b></div></div>
+  <form method="post" class="card form" id="form-resensi">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <h3>Resensi Buku</h3><p class="muted">Tuliskan dengan bahasamu sendiri. Ceritakan hal menarik yang kamu temukan dari buku ini.</p>
+    {% if r.status == 'Draf' %}<div class="flash success">Kamu punya draf tersimpan. Lanjutkan menulis lalu kirim.</div>{% endif %}
+    <label>Judul Resensi<input name="judul_resensi" maxlength="200" placeholder="Berikan judul untuk resensimu" value="{{ r.judul_resensi or '' }}"></label>
+    <label>Isi Resensi<textarea name="isi_resensi" rows="12" placeholder="Tuliskan pengalaman, pendapat, atau kesan kamu setelah membaca buku...">{{ r.isi_resensi or '' }}</textarea></label>
+    <div><b>Kesan terhadap Buku</b>
+      <div class="rating" id="rating" data-labels='{{ LABEL_RATING|tojson }}'>
+        {% for i in range(1,6) %}<input type="radio" name="rating" id="r{{ i }}" value="{{ i }}" {{ 'checked' if r.rating == i }}><label for="r{{ i }}" title="{{ i }} bintang">&#9733;</label>{% endfor %}
+      </div><small class="muted" id="rating-label">{{ LABEL_RATING.get(r.rating, 'Pilih bintang') }}</small></div>
+    <div class="form-actions"><a class="btn" href="{{ url_for('murid_dasbor') }}">Batal</a>
+      <button class="btn soft" name="aksi" value="draf">Simpan Draf</button>
+      <button class="btn primary" name="aksi" value="kirim" data-confirm="Kirim resensi? Setelah dikirim tidak dapat diubah.">Kirim Resensi</button></div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge %}
+{% block title %}Periode{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Periode Kegiatan</h1><p class="muted">Atur periode pelaksanaan program literasi bulanan.</p></div>
+<a class="btn primary" href="{{ url_for('admin_periode_tambah') }}">+ Tambah Periode</a></div>
+{% if p %}
+<div class="hero">
+  <div class="hero-top"><div><small>PERIODE AKTIF</small><h2>{{ p.nama_periode }}</h2><p>&#128197; {{ p.tanggal_mulai|tgl_panjang }} - {{ p.tanggal_selesai|tgl_panjang }}</p><p>Buku: <b>{{ p.judul }}</b> - {{ p.penulis }}</p></div><span class="badge ok">Aktif</span></div>
+  <div class="hero-stats">
+    <div><small>Total Siswa</small><b>{{ st.total }}</b></div><div><small>Sudah Mengumpulkan</small><b>{{ st.sudah }}</b></div><div><small>Belum Mengumpulkan</small><b>{{ st.belum }}</b></div>
+    <div class="hero-act"><a class="btn light" href="{{ url_for('admin_periode_rekap', pid=p.id_periode) }}">Lihat Rekap &rarr;</a>
+    <form method="post" action="{{ url_for('admin_periode_tutup', pid=p.id_periode) }}" data-confirm="Tutup periode {{ p.nama_periode }}?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn light">Tutup Periode</button></form></div>
+  </div>
+</div>
+{% else %}<div class="card empty">Belum ada periode aktif. Klik <b>+ Tambah Periode</b> untuk membuka periode baru.</div>{% endif %}
+<div class="card"><h3>Daftar Periode Sebelumnya</h3><p class="muted">Riwayat periode kegiatan literasi.</p>
+<table><thead><tr><th>Periode</th><th>Mulai</th><th>Tutup</th><th>Status</th><th>Aksi</th></tr></thead><tbody>
+{% for l in lama %}<tr><td><b>{{ l.nama_periode }}</b></td><td>{{ l.tanggal_mulai|tgl }}</td><td>{{ l.tanggal_selesai|tgl }}</td><td>{{ badge(l.status) }}</td><td><a class="btn sm" href="{{ url_for('admin_periode_rekap', pid=l.id_periode) }}">&#128065; Lihat Rekap</a></td></tr>
+{% else %}<tr><td colspan="5" class="empty">Belum ada periode sebelumnya.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

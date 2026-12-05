@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Reset Kata Sandi{% endblock %}
+{% block body %}
+<div class="center-page"><form method="post" class="card narrow">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <h1>Kata Sandi Baru</h1>
+  {% with msgs = get_flashed_messages(with_categories=true) %}{% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}{% endwith %}
+  <label>Kata sandi baru<input type="password" name="password" minlength="6" required></label>
+  <label>Ulangi kata sandi<input type="password" name="ulang" minlength="6" required></label>
+  <button class="btn primary block">Simpan Kata Sandi</button>
+</form></div>
+{% endblock %}

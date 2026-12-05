@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Lupa Kata Sandi{% endblock %}
+{% block body %}
+<div class="center-page"><form method="post" class="card narrow">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <h1>Lupa Kata Sandi</h1>
+  <p class="muted">Masukkan email atau nama pengguna Anda. Tautan reset berlaku 30 menit.</p>
+  {% with msgs = get_flashed_messages(with_categories=true) %}{% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}{% endwith %}
+  {% if link %}<div class="flash success">Mode lokal (email belum diatur). Buka tautan ini: <br><a href="{{ link }}">{{ link }}</a></div>{% endif %}
+  <label>Saya adalah
+    <select name="role"><option value="admin">Pembina / Guru</option><option value="siswa">Murid / Siswa</option></select></label>
+  <label>Email / Nama Pengguna<input name="identitas" required></label>
+  <button class="btn primary block">Buat Tautan Reset</button>
+  <p class="center"><a href="{{ url_for('login') }}">&larr; Kembali ke halaman masuk</a></p>
+</form></div>
+{% endblock %}

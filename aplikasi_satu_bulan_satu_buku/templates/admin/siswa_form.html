@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ judul }}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{{ judul }}</h1><p class="muted">Lengkapi informasi pada formulir berikut.</p></div>
+<a class="btn" href="{{ url_for('admin_siswa') }}">&larr; Kembali</a></div>
+<form method="post" class="card form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Nama Siswa<input name="nama_siswa" placeholder="Masukkan nama lengkap" value="{{ s.nama_siswa or '' }}" required></label>
+  <label>NIS<input name="nis" placeholder="Masukkan nomor induk siswa" value="{{ s.nis or '' }}" required></label>
+  <div class="row2">
+    <label>Kelas<input name="kelas" placeholder="Contoh: XI IPA 1" value="{{ s.kelas or '' }}" required></label>
+    <label>Tingkat<select name="tingkat" required><option value="">Pilih tingkat</option>{% for t in ['X','XI','XII'] %}<option {{ 'selected' if s.tingkat==t }}>{{ t }}</option>{% endfor %}</select></label>
+  </div>
+  <label>Nama Pengguna<input name="username" placeholder="Buat nama pengguna" value="{{ s.username or '' }}" required></label>
+  <label>Kata Sandi{% if edit %} <small class="muted">(kosongkan bila tidak diubah)</small>{% endif %}<input type="password" name="password" placeholder="{{ 'Kata sandi baru' if edit else 'Buat kata sandi (min. 6 karakter)' }}" {{ '' if edit else 'required' }} minlength="6"></label>
+  {% if edit %}<label>Status<select name="status_aktif"><option value="1" {{ 'selected' if s.status_aktif|string in ('1','True') }}>Aktif</option><option value="0" {{ 'selected' if s.status_aktif|string in ('0','False') }}>Nonaktif</option></select></label>{% endif %}
+  <div class="form-actions"><a class="btn" href="{{ url_for('admin_siswa') }}">Batal</a><button class="btn primary">Simpan</button></div>
+</form>
+{% endblock %}

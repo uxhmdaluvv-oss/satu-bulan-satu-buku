@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Tambah Periode{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Tambah Periode</h1><p class="muted">Lengkapi informasi pada formulir berikut. Baris resensi dibuat otomatis untuk semua siswa aktif.</p></div><a class="btn" href="{{ url_for('admin_periode') }}">&larr; Kembali</a></div>
+<form method="post" class="card form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Nama Periode<input name="nama_periode" maxlength="30" placeholder="Contoh: Oktober 2026" value="{{ f.nama_periode or '' }}" required></label>
+  <div class="row2">
+    <label>Tanggal Mulai<input type="date" name="tanggal_mulai" value="{{ f.tanggal_mulai or '' }}" required></label>
+    <label>Tanggal Tutup<input type="date" name="tanggal_selesai" value="{{ f.tanggal_selesai or '' }}" required></label>
+  </div>
+  <label>Buku yang Digunakan<select name="id_buku" required><option value="">Pilih buku</option>{% for b in buku %}<option value="{{ b.id_buku }}" {{ 'selected' if f.id_buku==b.id_buku|string }}>{{ b.judul }} - {{ b.penulis }}</option>{% endfor %}</select></label>
+  <div class="form-actions"><a class="btn" href="{{ url_for('admin_periode') }}">Batal</a><button class="btn primary">Simpan</button></div>
+</form>
+{% endblock %}

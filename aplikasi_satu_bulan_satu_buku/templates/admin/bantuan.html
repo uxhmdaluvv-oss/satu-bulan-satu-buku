@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Pusat Bantuan{% endblock %}
+{% block content %}
+<h1>Pusat Bantuan</h1><p class="muted">Panduan singkat penggunaan sistem untuk pembina/guru.</p>
+<div class="card"><ol class="help">
+<li><b>Tambah data awal</b> - isi Data Buku, lalu daftarkan siswa di Data Siswa (kelas diketik, mis. XI IPA 1).</li>
+<li><b>Buka periode</b> - menu Periode &rarr; Tambah Periode, pilih satu buku. Baris resensi "Belum" otomatis dibuat untuk semua siswa aktif.</li>
+<li><b>Pantau</b> - Dasbor dan menu Resensi menampilkan siapa yang sudah/belum mengumpulkan.</li>
+<li><b>Tutup periode</b> - setelah batas pengumpulan, klik Tutup Periode agar periode baru bisa dibuka.</li>
+<li><b>Laporan</b> - menu Laporan: lihat rekap, ekspor Excel atau PDF.</li>
+<li><b>Lupa sandi</b> - siswa dapat memakai tautan "Lupa kata sandi?" atau pembina mengisi sandi baru di Edit Siswa.</li>
+</ol></div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Masuk - Satu Bulan Satu Buku{% endblock %}
+{% block body %}
+<div class="auth">
+  <section class="auth-hero">
+    <div class="brand"><span class="logo">&#128214;</span><b>Satu Bulan Satu Buku</b></div>
+    <div class="books"><i style="background:#5aa9d6"></i><i style="background:#ee7d6e"></i><i style="background:#ebb84d"></i></div>
+    <div><h2>Bangun kebiasaan membaca,<br>satu buku setiap bulan.</h2><p>Kelola kegiatan membaca dan resensi dengan lebih mudah.</p></div>
+  </section>
+  <section class="auth-form">
+    <form method="post" class="auth-box" action="{{ url_for('login') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <small class="eyebrow">SELAMAT DATANG</small>
+      <h1>Masuk ke Akun</h1>
+      <p class="muted">Silakan masuk untuk melanjutkan.</p>
+      {% with msgs = get_flashed_messages(with_categories=true) %}{% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}{% endwith %}
+      <div class="tabs">
+        <label class="{{ 'on' if role=='admin' }}"><input type="radio" name="role" value="admin" {{ 'checked' if role=='admin' }}> Pembina / Guru</label>
+        <label class="{{ 'on' if role=='siswa' }}"><input type="radio" name="role" value="siswa" {{ 'checked' if role=='siswa' }}> Murid / Siswa</label>
+      </div>
+      <label>Email / Nama Pengguna<input name="identitas" placeholder="Masukkan email atau nama pengguna" value="{{ request.form.get('identitas','') }}" required autofocus></label>
+      <label>Kata Sandi
+        <span class="pw"><input type="password" name="password" placeholder="Masukkan kata sandi" required><button type="button" data-toggle-pw aria-label="Tampilkan sandi">&#128065;</button></span>
+      </label>
+      <a class="forgot" href="{{ url_for('lupa_sandi') }}">Lupa kata sandi?</a>
+      <button class="btn primary block" id="btn-masuk">Masuk sebagai {{ 'Pembina' if role=='admin' else 'Murid' }}</button>
+      <p class="foot">&copy; 2026 Satu Bulan Satu Buku - Sistem Literasi Sekolah</p>
+    </form>
+  </section>
+</div>
+{% endblock %}

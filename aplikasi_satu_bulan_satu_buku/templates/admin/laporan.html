@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Laporan{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Laporan Kegiatan</h1><p class="muted">Lihat ringkasan dan unduh laporan kegiatan literasi.</p></div>
+<form method="get"><select name="periode" data-auto>{% for x in periodes %}<option value="{{ x.id_periode }}" {{ 'selected' if p and p.id_periode==x.id_periode }}>{{ x.nama_periode }}</option>{% endfor %}</select></form></div>
+{% if p %}
+<div class="stats"><div class="stat blue"><span>Total Siswa</span><b>{{ st.total }}</b></div><div class="stat green"><span>Sudah Mengumpulkan</span><b>{{ st.sudah }}</b></div><div class="stat red"><span>Belum Mengumpulkan</span><b>{{ st.belum }}</b></div><div class="stat yellow"><span>Persentase Pengumpulan</span><b>{{ st.persen|persen }}</b></div></div>
+<div class="two-col wide">
+  <div class="card"><div class="card-head"><div><h3>Progres Pengumpulan</h3><p class="muted">Periode {{ p.nama_periode }}</p></div><b class="big blue-t">{{ st.persen|persen }}</b></div>
+    <div class="bar"><i style="width: {{ st.persen }}%"></i></div>
+    <p class="legend"><span class="dot g"></span>{{ st.sudah }} sudah mengumpulkan &nbsp; <span class="dot r"></span>{{ st.belum }} belum mengumpulkan</p></div>
+  <div class="card"><h3>Siap membuat laporan?</h3><p class="muted">Tinjau atau ekspor rekap lengkap periode ini.</p>
+    <div class="btn-row"><a class="btn" href="{{ url_for('admin_periode_rekap', pid=p.id_periode) }}">Lihat Laporan</a>
+    <a class="btn primary" href="{{ url_for('admin_laporan_ekspor', pid=p.id_periode, format='xlsx') }}">Ekspor Excel</a>
+    <a class="btn primary" href="{{ url_for('admin_laporan_ekspor', pid=p.id_periode, format='pdf') }}">Ekspor PDF</a></div></div>
+</div>
+{% else %}<div class="card empty">Belum ada periode.</div>{% endif %}
+{% endblock %}
